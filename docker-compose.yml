@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: decoyx-backend
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8000}:8000"
+      - "${HONEYPOT_SSH_PORT:-2222}:2222"
+      - "${HONEYPOT_TELNET_PORT:-2323}:2323"
+      - "${HONEYPOT_HTTP_PORT:-8080}:8080"
+      - "${HONEYPOT_IOT_MQTT_PORT:-1883}:1883"
+      - "${HONEYPOT_DB_PORT:-3306}:3306"
+    env_file:
+      - .env
+    volumes:
+      - backend_data:/app/data
+      - ./backend/reports:/app/reports
+    networks:
+      - decoyx-mgmt
+      - decoyx-honeynet
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: decoyx-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - decoyx-mgmt
+
+networks:
+  decoyx-mgmt:
+    driver: bridge
+    name: decoyx-mgmt
+  decoyx-honeynet:
+    driver: bridge
+    name: decoyx-honeynet
+    internal: false # honeynet network isolated for telemetry capture
+
+volumes:
+  backend_data:

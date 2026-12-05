@@ -1,0 +1,26 @@
+{
+  "accuracy": 0.9916666666666667,
+  "categories": [
+    "SSH Brute-Force",
+    "Port Scanning",
+    "Credential Guessing",
+    "Suspicious Shell Command",
+    "HTTP Probing",
+    "IoT Unauthorized Access",
+    "Database Enumeration",
+    "Normal / Low Risk"
+  ],
+  "n_samples": 6000,
+  "feature_names": [
+    "payload_length",
+    "suspicious_keyword_count",
+    "is_auth_failure",
+    "port_category",
+    "connection_frequency",
+    "targeted_service_count",
+    "command_complexity",
+    "unusual_payload_indicator"
+  ],
+  "training_time": "2026-11-17T06:11:14",
+  "model_version": "1.0.0"
+}
